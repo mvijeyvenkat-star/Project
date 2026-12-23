@@ -276,8 +276,7 @@ export function LandingPage({ onGetStarted, isDark, onToggleTheme }: LandingPage
           <div className="flex items-center gap-3">
             {!emblemFailed && (
               <img
-                src={emblemImage}
-                alt="Sortiify geometric emblem"
+                <img src={emblemImage} alt="Sortiify geometric emblem" />
                 referrerPolicy="no-referrer"
                 onError={() => setEmblemFailed(true)}
                 className="w-8 h-8 rounded-md object-cover border border-[#E4E0F0] dark:border-[#2B2542]"
