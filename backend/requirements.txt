@@ -1,0 +1,18 @@
+# Companion Python / Flask Backend Dependencies for Sortiify
+# 100% local offline processing — zero paid AI APIs or external services required.
+
+flask>=3.0.0
+flask-cors>=4.0.0
+flask-restful>=0.3.10
+sqlalchemy>=2.0.25
+
+# Local File & Data Processing
+pandas>=2.2.0
+numpy>=1.26.0
+PyMuPDF>=1.24.0
+python-docx>=1.1.0
+Pillow>=10.2.0
+ImageHash>=4.3.1
+opencv-python-headless>=4.9.0
+
+# Optional Desktop Sidecar Packaging

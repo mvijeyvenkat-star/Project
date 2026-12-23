@@ -1,0 +1,330 @@
+/* Isolated White & Lavender Domestic Cat Guide Assistant Styles */
+
+#sortiify-cat-guide {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 900;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Smooth speech bubble anchored relative to the cat so toggling it never shifts the cat */
+#sortiify-cat-bubble {
+  pointer-events: auto;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: max-content;
+  max-width: min(270px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid #d5d8de;
+  background: #ffffff;
+  color: #1f242c;
+  font-size: 12.5px;
+  line-height: 1.48;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.14);
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  visibility: hidden;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms ease;
+}
+
+#sortiify-cat-bubble::after {
+  content: "";
+  position: absolute;
+  right: 34px;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  background: #ffffff;
+  border-right: 1px solid #d5d8de;
+  border-bottom: 1px solid #d5d8de;
+  transform: rotate(45deg);
+}
+
+#sortiify-cat-guide.align-left #sortiify-cat-bubble {
+  right: auto;
+  left: 0;
+}
+
+#sortiify-cat-guide.align-left #sortiify-cat-bubble::after {
+  right: auto;
+  left: 34px;
+}
+
+#sortiify-cat-guide.bubble-below #sortiify-cat-bubble {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform: translateY(-8px) scale(0.97);
+}
+
+#sortiify-cat-guide.bubble-below #sortiify-cat-bubble::after {
+  bottom: auto;
+  top: -6px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid #d5d8de;
+  border-top: 1px solid #d5d8de;
+}
+
+#sortiify-cat-bubble.is-visible,
+#sortiify-cat-guide.bubble-below #sortiify-cat-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+.dark #sortiify-cat-bubble {
+  background: #1b1d24;
+  border-color: #343944;
+  color: #eef0f4;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+
+.dark #sortiify-cat-bubble::after {
+  background: #1b1d24;
+  border-color: #343944;
+}
+
+#sortiify-cat-message {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+#sortiify-cat-close {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: -1px;
+  margin-right: -3px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+#sortiify-cat-close:hover {
+  background: rgba(107, 114, 128, 0.14);
+  color: #111827;
+}
+
+.dark #sortiify-cat-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f9fafb;
+}
+
+/* Clickable & draggable cat button */
+#sortiify-cat-button {
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  padding: 2px;
+  margin: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#sortiify-cat-button:hover {
+  transform: translateY(-2px);
+}
+
+#sortiify-cat-guide.is-dragging #sortiify-cat-button {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+
+#sortiify-cat-guide.is-dragging .scg-idle {
+  animation-play-state: paused;
+}
+
+#sortiify-cat-button:focus-visible {
+  outline: 2px solid #6b7280;
+  outline-offset: 2px;
+}
+
+#sortiify-cat-svg {
+  width: 96px;
+  height: 96px;
+  display: block;
+  overflow: visible;
+  user-select: none;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.24));
+}
+
+/* Lightweight natural cat animations */
+@keyframes catGuideIdle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.8px);
+  }
+}
+
+@keyframes catGuideBreathe {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(1.018) scaleX(1.01);
+  }
+}
+
+@keyframes catGuideBlink {
+  0%, 42%, 47%, 90%, 95%, 100% {
+    transform: scaleY(1);
+  }
+  44.5%, 92.5% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes catGuideTail {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes catGuideEarLeft {
+  0%, 74%, 80%, 100% {
+    transform: rotate(0deg);
+  }
+  77% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes catGuideEarRight {
+  0%, 56%, 62%, 100% {
+    transform: rotate(0deg);
+  }
+  59% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes catGuidePaw {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+  75% {
+    transform: translateY(-1.5px) rotate(3deg);
+  }
+}
+
+.scg-idle {
+  animation: catGuideIdle 5s ease-in-out infinite;
+}
+
+.scg-breathe {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: catGuideBreathe 4.2s ease-in-out infinite;
+}
+
+.scg-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catGuideBlink 5.6s ease-in-out infinite;
+}
+
+.scg-tail {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: catGuideTail 4s ease-in-out infinite;
+}
+
+.scg-ear-left {
+  transform-box: fill-box;
+  transform-origin: 76% 90%;
+  animation: catGuideEarLeft 7.2s ease-in-out infinite;
+}
+
+.scg-ear-right {
+  transform-box: fill-box;
+  transform-origin: 24% 90%;
+  animation: catGuideEarRight 6.1s ease-in-out infinite;
+}
+
+.scg-head {
+  transform-origin: 63px 61px;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scg-paw {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+#sortiify-cat-guide.is-near .scg-paw {
+  animation: catGuidePaw 1.3s ease-in-out infinite;
+}
+
+#sortiify-cat-guide.is-near .scg-tail {
+  animation-duration: 2.3s;
+}
+
+@media (max-width: 640px) {
+  #sortiify-cat-guide {
+    right: 12px;
+    bottom: 10px;
+    width: 86px;
+    height: 86px;
+  }
+
+  #sortiify-cat-svg {
+    width: 82px;
+    height: 82px;
+  }
+
+  #sortiify-cat-bubble {
+    max-width: 235px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scg-idle,
+  .scg-breathe,
+  .scg-blink,
+  .scg-tail,
+  .scg-ear-left,
+  .scg-ear-right,
+  #sortiify-cat-guide.is-near .scg-paw {
+    animation: none !important;
+  }
+
+  #sortiify-cat-bubble,
+  .scg-head {
+    transition: none !important;
+  }
+}
