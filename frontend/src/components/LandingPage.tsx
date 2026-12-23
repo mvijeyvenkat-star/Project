@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Moon, ShieldCheck, Sun } from 'lucide-react';
+import emblemImage from '../assets/images/sortiify_brand_emblem_1797235738701.jpg';
 
 interface LandingPageProps {
   onGetStarted: () => void;
@@ -275,7 +276,7 @@ export function LandingPage({ onGetStarted, isDark, onToggleTheme }: LandingPage
           <div className="flex items-center gap-3">
             {!emblemFailed && (
               <img
-                src={`${import.meta.env.BASE_URL}src/assets/images/sortiify_brand_emblem_1797235738701.jpg`}
+                src={emblemImage}
                 alt="Sortiify geometric emblem"
                 referrerPolicy="no-referrer"
                 onError={() => setEmblemFailed(true)}
