@@ -141,7 +141,7 @@ export function LandingPage({ onGetStarted, isDark, onToggleTheme }: LandingPage
               <div className="w-full rounded-xl overflow-hidden border border-[#E4E0F0] dark:border-[#2B2542] bg-[#F3F1F9] dark:bg-[#151221] min-h-[280px] lg:min-h-[380px] flex items-center justify-center">
                 {!heroImgFailed ? (
                   <img
-                    src="/src/assets/images/hero_sortiify_workspace_1797235738695.jpg"
+                    src={`${import.meta.env.BASE_URL}src/assets/images/hero_sortiify_workspace_1797235738695.jpg`}
                     alt="Architectural translucent filing dividers representing structured file organization"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}
@@ -275,7 +275,7 @@ export function LandingPage({ onGetStarted, isDark, onToggleTheme }: LandingPage
           <div className="flex items-center gap-3">
             {!emblemFailed && (
               <img
-                src="/src/assets/images/sortiify_brand_emblem_1797235738701.jpg"
+                src={`${import.meta.env.BASE_URL}src/assets/images/sortiify_brand_emblem_1797235738701.jpg`}
                 alt="Sortiify geometric emblem"
                 referrerPolicy="no-referrer"
                 onError={() => setEmblemFailed(true)}
